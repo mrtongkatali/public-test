@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Check | ETF Stream</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      padding: 16px 100px;
+    }
+    .logo {
+      height: 40px;
+    }
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 100px;
+    }
+    .content {
+      max-width: 500px;
+      width: 100%;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #1a1a2e;
+    }
+    .description {
+      color: #4a4a4a;
+      margin-bottom: 32px;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .challenge-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 24px 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #4a4a4a;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .challenge-box * {
+      font-family: inherit !important;
+    }
+    .challenge-box .main-content h2 {
+      font-size: 24px !important;
+      font-weight: 600 !important;
+      color: #1a1a2e !important;
+      margin-bottom: 16px !important;
+    }
+    .challenge-box .main-content div,
+    .challenge-box .main-content p {
+      font-size: 15px !important;
+      font-weight: 400 !important;
+      color: #4a4a4a !important;
+      line-height: 1.6 !important;
+    }
+    .challenge-box .main-content > * + * {
+      margin-top: 12px !important;
+    }
+    @media (max-width: 768px) {
+      .challenge-box .main-content h2 { font-size: 20px !important; }
+      .challenge-box .main-content div,
+      .challenge-box .main-content p { font-size: 14px !important; }
+    }
+    @media (max-width: 480px) {
+      .challenge-box .main-content h2 { font-size: 18px !important; }
+      .challenge-box .main-content div,
+      .challenge-box .main-content p { font-size: 13px !important; }
+    }
+    .redirect-text {
+      font-style: italic;
+      color: #4a4a4a;
+      font-size: 14px;
+      margin-top: 24px;
+    }
+    .challenge-box .spacer.loading-verifying {
+      display: flex !important;
+      justify-content: center;
+      margin: 16px 0;
+    }
+    .challenge-box .spacer.loading-verifying[style*="display: none"] {
+      display: none !important;
+    }
+    .challenge-box .spacer.loading-verifying[style*="visibility: hidden"] {
+      visibility: hidden !important;
+    }
+    .lds-ring {
+      display: inline-block;
+      position: relative;
+      width: 40px;
+      height: 40px;
+    }
+    .lds-ring div {
+      box-sizing: border-box;
+      display: block;
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      margin: 4px;
+      border: 3px solid #1a1a2e;
+      border-radius: 50%;
+      animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+      border-color: #1a1a2e transparent transparent transparent;
+    }
+    .lds-ring div:nth-child(1) { animation-delay: -0.45s; }
+    .lds-ring div:nth-child(2) { animation-delay: -0.3s; }
+    .lds-ring div:nth-child(3) { animation-delay: -0.15s; }
+    @keyframes lds-ring {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .footer {
+      text-align: center;
+      padding: 24px 100px;
+      font-size: 13px;
+      color: #666;
+    }
+    .footer p {
+      margin-bottom: 6px;
+    }
+    .footer a {
+      color: #c75b39;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      .header {
+        padding: 16px 24px;
+      }
+      .logo {
+        height: 32px;
+      }
+      .main {
+        padding: 24px 20px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .description {
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+      .redirect-text {
+        font-size: 13px;
+      }
+      .footer {
+        padding: 20px 20px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        padding: 12px 16px;
+      }
+      .logo {
+        height: 28px;
+      }
+      .main {
+        padding: 20px 16px;
+      }
+      h1 {
+        font-size: 18px;
+        margin-bottom: 12px;
+      }
+      .description {
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+      .challenge-box {
+        margin: 16px 0;
+      }
+      .redirect-text {
+        font-size: 12px;
+        margin-top: 16px;
+      }
+      .footer {
+        padding: 16px 16px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <img class="logo" src="/images/cf-etf-logo-full.png" alt="ETF Stream">
+  </header>
+
+  <main class="main">
+    <div class="content">
+      <div class="challenge-box">
+        ::IM_UNDER_ATTACK_BOX::
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Cloudflare Ray ID: ::RAY_ID::</p>
+    <p>Your IP: ::CLIENT_IP::</p>
+    <p>Copyright 2025 ETF Stream. All Rights Reserved. Made by <a href="https://changingdigital.com" target="_blank" rel="noopener">Changing Digital</a>.</p>
+  </footer>
+</body>
+</html>
